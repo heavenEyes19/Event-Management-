@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Items</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        table {
+            width: 70%;
+            margin: auto;
+            border-collapse: collapse;
+            margin-top: 40px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background-color: #4f73b8;
+            color: white;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Your Added Items</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Item Name</th>
+        <th>Price</th>
+        <th>Description</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item['id'] }}</td>
+        <td>{{ item['item_name'] }}</td>
+        <td>{{ item['price'] }}</td>
+        <td>{{ item['description'] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+<a href="{{ url_for('dashboard') }}">
+    <button class="back-btn">Back</button>
+</a>
+
+</body>
+</html>

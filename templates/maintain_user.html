@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maintain User</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #d9d9d9;
+        }
+
+        .outer-container {
+            margin: 40px;
+            padding: 40px;
+            background-color: #bfbfbf;
+            border: 2px solid green;
+        }
+
+        .inner-container {
+            padding: 40px;
+            background-color: #cfcfcf;
+        }
+
+        .top-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            display: flex;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .section-title {
+            width: 200px;
+        }
+
+        .btn {
+            padding: 10px 30px;
+            margin: 10px;
+            border: 2px solid green;
+            background-color: #e6e6e6;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            color: black;
+        }
+
+        .btn:hover {
+            background-color: #d0ffd0;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="outer-container">
+    <div class="inner-container">
+
+        <!-- Top Buttons -->
+        <div class="top-buttons">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn">
+                Home
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="btn">
+                LogOut
+            </a>
+        </div>
+
+        <!-- User Management Section -->
+        <div class="section">
+
+            <div class="section-title">
+                <span class="btn">User Management</span>
+            </div>
+
+            <div class="action-buttons">
+                <a href="{{ url_for('add_user') }}" class="btn">
+                    Add
+                </a>
+
+                <a href="{{ url_for('update_user') }}" class="btn">
+                    Update
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

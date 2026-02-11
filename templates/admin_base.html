@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #d9d9d9;
+            text-align: center;
+        }
+
+        .container {
+            margin: 40px auto;
+            padding: 40px;
+            width: 85%;
+            background-color: #bfbfbf;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: 2px solid green;
+            background-color: #e6e6e6;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .top-left {
+            position: absolute;
+            left: 30px;
+            top: 20px;
+        }
+
+        .top-right {
+            position: absolute;
+            right: 30px;
+            top: 20px;
+        }
+
+        .welcome-box {
+            margin: 80px auto 60px auto;
+            padding: 15px;
+            width: 40%;
+            border: 2px solid green;
+            border-radius: 10px;
+            font-weight: bold;
+            background-color: #e6e6e6;
+        }
+
+        .action-buttons {
+            margin-top: 60px;
+        }
+
+        .action-buttons .btn {
+            margin: 30px 100px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Home Button -->
+    <div class="top-left">
+        <a href="{{ url_for('index') }}">
+            <button class="btn">Home</button>
+        </a>
+    </div>
+
+    <!-- Logout Button -->
+    <div class="top-right">
+        <a href="{{ url_for('logout') }}">
+            <button class="btn">LogOut</button>
+        </a>
+    </div>
+
+    <!-- Welcome -->
+    <div class="welcome-box">
+        Welcome Admin
+    </div>
+
+    <!-- Maintain Buttons -->
+    <div class="action-buttons">
+
+        <a href="{{ url_for('maintain_user') }}">
+            <button class="btn">Maintain User</button>
+        </a>
+
+        <a href="{{ url_for('maintain_vendor') }}">
+            <button class="btn">Maintain Vendor</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

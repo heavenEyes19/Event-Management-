@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #d9d9d9;
+        }
+        .header {
+            background: #3f6fb5;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .container {
+            display: flex;
+            padding: 20px;
+        }
+        .sidebar {
+            width: 200px;
+            background: #bcd2f7;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .main {
+            flex: 1;
+            background: #cfcfcf;
+            margin-left: 20px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .btn {
+            background: #3f6fb5;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            margin: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background: #2e5490;
+        }
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">WELCOME USER</div>
+
+<div class="container">
+
+    <!-- LEFT DROPDOWN -->
+    <div class="sidebar">
+        <b>Drop Down</b>
+        <form method="get" action="/view_vendors">
+            <select name="category" onchange="this.form.submit()">
+                <option value="">-- Select --</option>
+                <option value="Catering">Catering</option>
+                <option value="Florist">Florist</option>
+                <option value="Decoration">Decoration</option>
+                <option value="Lighting">Lighting</option>
+            </select>
+        </form>
+    </div>
+
+    <!-- MAIN BUTTONS -->
+    <div class="main">
+        <a href="{{ url_for('view_vendors') }}">
+    <button class="btn">Vendor</button>
+</a>
+
+        <a href="/cart"><button class="btn">Cart</button></a>
+        <a href="/guest_list"><button class="btn">Guest List</button></a>
+        <a href="/order_status"><button class="btn">Order Status</button></a>
+        <br><br>
+        <a href="/logout"><button class="btn">LogOut</button></a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #d9d9d9;
+            text-align: center;
+        }
+
+        .container {
+            margin: 40px;
+            padding: 40px;
+            background-color: #bfbfbf;
+            border-radius: 5px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            margin: 10px;
+            border: 2px solid green;
+            background-color: #e6e6e6;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .nav-buttons {
+            margin-bottom: 20px;
+        }
+
+        .table {
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .table th, .table td {
+            padding: 15px;
+            background-color: #4f73b8;
+            color: white;
+            border-radius: 15px;
+        }
+
+        img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+        }
+
+        .grand-total {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #4f73b8;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Shopping Cart</h2>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+
+        <a href="{{ url_for('dashboard') }}">
+            <button class="btn">Home</button>
+        </a>
+
+        <a href="{{ url_for('vendor_request') }}">
+            <button class="btn">Request Item</button>
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            <button class="btn">LogOut</button>
+        </a>
+
+    </div>
+
+    {% if items %}
+
+    <table class="table">
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>
+                {% if item['image'] %}
+                    <img src="{{ url_for('static', filename='uploads/' + item['image']) }}">
+                {% endif %}
+            </td>
+            <td>{{ item['item_name'] }}</td>
+            <td>₹{{ item['price'] }}</td>
+            <td>{{ item['quantity'] }}</td>
+            <td>₹{{ item['price'] * item['quantity'] }}</td>
+            <td>
+                <a href="{{ url_for('remove_cart', id=item['id']) }}">
+                    <button class="btn">Remove</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="grand-total">
+        Grand Total: ₹{{ grand_total }}
+
+        <a href="{{ url_for('delete_all_cart') }}">
+            <button class="btn">Delete All</button>
+        </a>
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('checkout') }}">
+        <button class="btn">Proceed to Checkout</button>
+    </a>
+
+    {% else %}
+        <p><b>Your Cart is Empty</b></p>
+
+        <a href="{{ url_for('vendor_request') }}">
+            <button class="btn">Request Item</button>
+        </a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

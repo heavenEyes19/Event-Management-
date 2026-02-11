@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vendor Dashboard</title>
+    <style>
+        body {
+            background-color: #4f73b8;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+        }
+
+        .container {
+            margin-top: 80px;
+        }
+
+        .welcome-box {
+            background-color: lightgray;
+            padding: 20px;
+            width: 60%;
+            margin: auto;
+            font-size: 22px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            margin: 15px;
+            background-color: lightgray;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            min-width: 180px;
+        }
+
+        .btn:hover {
+            background-color: #ddd;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="welcome-box">
+            Welcome <br> {{ session.get('username') }}
+        </div>
+
+        <!-- Your Items -->
+        <a href="{{ url_for('your_items') }}">
+            <button class="btn">Your Items</button>
+        </a>
+
+        <!-- FIXED HERE -->
+        <a href="{{ url_for('add_items') }}">
+            <button class="btn">Add New Item</button>
+        </a>
+
+        <!-- Transactions -->
+        <a href="{{ url_for('transactions') }}">
+            <button class="btn">Transactions</button>
+        </a>
+
+        <!-- Logout -->
+        <a href="{{ url_for('logout') }}">
+            <button class="btn">Logout</button>
+        </a>
+
+    </div>
+
+</body>
+</html>

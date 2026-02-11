@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vendor Items</title>
+</head>
+<body>
+
+<h2>Items from {{ vendor }}</h2>
+
+{% for item in items %}
+    <div>
+        <h3>{{ item['item_name'] }}</h3>
+        <p>Price: ₹{{ item['price'] }}</p>
+
+        {% if item['image'] %}
+            <img src="{{ url_for('static', filename='uploads/' + item['image']) }}" width="150">
+        {% endif %}
+    </div>
+    <hr>
+{% endfor %}
+
+<a href="{{ url_for('view_vendors') }}">Back to Vendors</a>
+
+</body>
+</html>

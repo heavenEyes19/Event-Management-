@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vendor</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #d9d9d9;
+            text-align: center;
+        }
+
+        .container {
+            margin: 40px auto;
+            padding: 30px;
+            width: 80%;
+            background-color: #bfbfbf;
+        }
+
+        .btn {
+            background-color: #4f73b8;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 10px;
+            border: none;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .item-box {
+            display: inline-block;
+            width: 150px;
+            height: 150px;
+            background-color: #4f73b8;
+            color: white;
+            margin: 20px;
+            line-height: 150px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h3 style="text-align:left; margin-left:10%;">Vendor</h3>
+
+<div class="container">
+
+    <a href="{{ url_for('user_base') }}">
+        <button class="btn">Home</button>
+    </a>
+
+    <button class="btn">Request Item</button>
+
+    <a href="{{ url_for('logout') }}">
+        <button class="btn">LogOut</button>
+    </a>
+
+    <div style="margin-top:40px;">
+        <div class="item-box">Item 1</div>
+        <div class="item-box">Item 2</div>
+        <div class="item-box">Item 3</div>
+        <div class="item-box">Item 4</div>
+    </div>
+
+</div>
+
+</body>
+</html>

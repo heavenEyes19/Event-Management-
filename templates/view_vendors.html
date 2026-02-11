@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vendors</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #e6e6e6;
+        }
+
+        .main-container {
+            margin: 40px;
+            padding: 40px;
+            background-color: #cfcfcf;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: #4f73b8;
+            width: 220px;
+            height: 240px;
+            border-radius: 30px;
+            padding: 20px;
+            color: white;
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .shop-btn {
+            padding: 10px;
+            border: 2px solid green;
+            background-color: #e6e6e6;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <h2>Available Vendors</h2>
+
+    <div class="card-container">
+
+        {% for vendor in vendors %}
+            <div class="card">
+                <h3>{{ vendor['username'] }}</h3>
+                <p>Contact Details</p>
+
+                <a href="{{ url_for('vendor_items_by_name', vendor_name=vendor['username']) }}">
+                    <button class="shop-btn">Shop Items</button>
+                </a>
+            </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

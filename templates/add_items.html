@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Item</title>
+    <style>
+        body {
+            background-color: #dcdcdc;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        .header {
+            background-color: #4f73b8;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-top {
+            padding: 8px 15px;
+            margin-left: 10px;
+            border: 2px solid #9acd32;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-top:hover {
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            display: flex;
+            margin: 30px;
+        }
+
+        .form-box {
+            width: 35%;
+            background-color: #4f73b8;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .form-box input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .form-box button {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background-color: white;
+            font-weight: bold;
+        }
+
+        .table-box {
+            width: 60%;
+            margin-left: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            background-color: #4f73b8;
+            color: white;
+            border: 5px solid #dcdcdc;
+        }
+
+        img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .action-btn:hover {
+            color: #ffcccb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div>Welcome {{ session['username'] }}</div>
+    <div>
+        <a href="{{ url_for('dashboard') }}">
+            <button class="btn-top">Dashboard</button>
+        </a>
+
+        <a href="{{ url_for('your_items') }}">
+            <button class="btn-top">Your Items</button>
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            <button class="btn-top">Log Out</button>
+        </a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- LEFT FORM -->
+    <div class="form-box">
+        <form method="POST" enctype="multipart/form-data">
+            <input type="text" name="item_name" placeholder="Product Name" required>
+            <input type="text" name="price" placeholder="Product Price" required>
+            <input type="file" name="image" required>
+            <button type="submit">Add The Product</button>
+        </form>
+    </div>
+
+    <!-- RIGHT TABLE -->
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>Product Image</th>
+                <th>Product Name</th>
+                <th>Product Price</th>
+                <th>Action</th>
+            </tr>
+
+            {% for item in items %}
+            <tr>
+                <td>
+                    {% if item['image'] %}
+                    <img src="{{ url_for('static', filename='uploads/' + item['image']) }}">
+                    {% endif %}
+                </td>
+                <td>{{ item['item_name'] }}</td>
+                <td>Rs/- {{ item['price'] }}</td>
+                <td>
+                    <a href="{{ url_for('delete_item', id=item['id']) }}">
+                        <button class="action-btn">Delete</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success</title>
+
+    <style>
+        body {
+            background-color: #d9d9d9;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .popup {
+            margin: 50px auto;
+            padding: 40px;
+            background-color: #bfbfbf;
+            width: 60%;
+            border-radius: 5px;
+        }
+
+        .box {
+            background-color: #4f73b8;
+            color: white;
+            padding: 15px;
+            margin: 10px;
+            width: 200px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .big-box {
+            background-color: #4f73b8;
+            color: white;
+            padding: 15px;
+            margin: 20px auto;
+            width: 250px;
+            border-radius: 15px;
+        }
+
+        .btn {
+            margin-top: 25px;
+            padding: 15px 40px;
+            background-color: #4f73b8;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="popup">
+
+    <h3>PopUp</h3>
+    <h2>THANK YOU</h2>
+
+    <div class="big-box">
+        Total Amount: ₹{{ total }}
+    </div>
+
+    <div>
+        <div class="box">Name<br>{{ name }}</div>
+        <div class="box">Number<br>{{ number }}</div>
+    </div>
+
+    <div>
+        <div class="box">E-mail<br>{{ email }}</div>
+        <div class="box">Payment<br>{{ payment_method }}</div>
+    </div>
+
+    <div>
+        <div class="box">Address<br>{{ address }}</div>
+        <div class="box">State<br>{{ state }}</div>
+    </div>
+
+    <div>
+        <div class="box">City<br>{{ city }}</div>
+        <div class="box">Pin Code<br>{{ pin_code }}</div>
+    </div>
+
+    <a href="{{ url_for('user_base') }}">
+        <button class="btn">Continue Shopping</button>
+    </a>
+
+</div>
+
+</body>
+</html>

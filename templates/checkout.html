@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #d9d9d9;
+            text-align: center;
+        }
+
+        .container {
+            margin: 40px auto;
+            padding: 40px;
+            background-color: #bfbfbf;
+            width: 80%;
+            border-radius: 5px;
+        }
+
+        input, select {
+            width: 250px;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 10px;
+            border: none;
+            background-color: #4f73b8;
+            color: white;
+            text-align: center;
+        }
+
+        input::placeholder {
+            color: white;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            margin-top: 20px;
+            border-radius: 10px;
+            border: none;
+            background-color: #4f73b8;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .top-box {
+            margin-bottom: 30px;
+            background-color: #4f73b8;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="top-box">
+        <h3>Items</h3>
+        <p>Total Amount: ₹{{ grand_total }}</p>
+    </div>
+
+    <h3>Details</h3>
+
+    <form method="POST" action="{{ url_for('place_order') }}">
+
+        <div>
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="text" name="number" placeholder="Number" required>
+        </div>
+
+        <div>
+            <input type="email" name="email" placeholder="E-mail" required>
+            <select name="payment_method" required>
+                <option value="">Payment Method</option>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+            </select>
+        </div>
+
+        <div>
+            <input type="text" name="address" placeholder="Address" required>
+            <input type="text" name="state" placeholder="State" required>
+        </div>
+
+        <div>
+            <input type="text" name="city" placeholder="City" required>
+            <input type="text" name="pin_code" placeholder="Pin Code" required>
+        </div>
+
+        <button class="btn" type="submit">Order Now</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
